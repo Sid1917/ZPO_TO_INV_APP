@@ -1,0 +1,142 @@
+managed implementation in class zmaks_cl_bp_xl_user unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZMAKS_I_XL_USER alias XLHead
+
+persistent table zmaks_excel_user
+lock master
+total etag LastChangedAt
+draft table zmaks_xl_user_dr
+early numbering
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly ) EndUser, FileId;
+
+  association _XLData { create; with draft; }
+
+  // Logic to read excel data into associated entity ZMAKS_I_XL_DATA
+  action uploadExcelData result [1] $self;
+
+  // Change File Status During Creation of new record
+  determination FillFileStatus on modify { field EndUser; }
+
+  // Change File Status When file is selected
+  determination FillSelectedStatus on modify { field Attachment; }
+
+  determination create_potomiro on save { field FileId; }
+
+  side effects
+  {
+    field Attachment affects field FileStatus;
+    action uploadExcelData affects $self, messages;
+  }
+
+  // Draft actions
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zmaks_excel_user
+    {
+      EndUser            = end_user;
+      FileId             = file_id;
+      FileStatus         = file_status;
+      Attachment         = attachment;
+      Mimetype           = mimetype;
+      Filename           = filename;
+      ponumber           = po_number;
+      grn                = grn_no;
+      invoice            = inv_no;
+      LocalCreatedBy     = local_created_by;
+      LocalCreatedAt     = local_created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}
+
+define behavior for ZMAKS_I_XL_DATA alias XLData
+implementation in class zmaks_cl_bp_xl_data unique
+persistent table zmaks_excel_data
+draft table zmaks_xl_data_dr
+lock dependent by _XLUser
+authorization dependent by _XLUser
+{
+
+  update;
+  delete;
+
+  field ( readonly )
+  EndUser,
+  FileId,
+  LineNumber,
+  PoNumber,
+  PoItem,
+  GrQuantity,
+  UnitOfMeasure,
+  SiteId,
+  HeaderText;
+
+  field ( readonly, numbering : managed ) LineId;
+
+  association _XLUser { with draft; }
+
+  action processData result [1] $self;
+
+  mapping for zmaks_excel_data
+    {
+      EndUser        = end_user;
+      FileId         = file_id;
+      LineId         = line_id;
+      LineNumber     = line_no;
+      Bukrs          = bukrs;
+      PoType         = po_type;
+      Ekorg          = ekorg;
+      Ekgrp          = ekgrp;
+      Lifnr          = lifnr;
+      Postdt         = post_dt;
+      Invdt          = inv_dt;
+      Busplace       = bus_place;
+      Bussec         = bus_sec;
+      Pymtmethod     = pymt_method;
+      Apinvoice      = ap_invoice;
+      Acctassignment = acct_assignment;
+      PymtTrm        = pymt_trm;
+      Plant          = plant;
+      Lgort          = lgort;
+      Matnr          = matnr;
+      GrQuantity     = gr_quantity;
+      UnitOfMeasure  = unit_of_measure;
+      Rate           = rate;
+      InvRate        = inv_rate;
+      Currency       = currency;
+      TaxCode        = tax_code;
+      Zdc1           = zdc1;
+      Zdr1           = zdr1;
+      Zfa1           = zfa1;
+      Zia1           = zia1;
+      Zmf1           = zmf1;
+      Zot1           = zot1;
+      Zpf1           = zpf1;
+      Zbuy           = zbuy;
+      Fuel           = fuel;
+      TransTyp       = trans_typ;
+      EngineNo       = engine_no;
+      VinNo          = vin_no;
+      Colour         = colour;
+      PoNumber       = po_number;
+      PoItem         = po_item;
+      SiteId         = site_id;
+      HeaderText     = header_text;
+      grn            = grn_no;
+      invoice        = inv_no;
+    }
+}

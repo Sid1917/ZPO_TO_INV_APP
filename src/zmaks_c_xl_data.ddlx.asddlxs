@@ -1,0 +1,70 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Excel Data',
+  typeNamePlural: 'Excel Data',
+  title: { type: #STANDARD, value: 'PoNumber' },
+  description: { type: #STANDARD, value: 'HeaderText' }
+}
+
+annotate entity ZMAKS_C_XL_DATA with
+{
+  @UI.facet: [
+    {
+      id: 'idGeneral',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      position: 10
+    }
+  //    ,
+  //    {
+  //      id: 'idItems',
+  //      purpose: #STANDARD,
+  //      type: #LINEITEM_REFERENCE,
+  //      position: 20
+  //    }
+  ]
+
+  /* -------------------- Keys (Hidden) -------------------- */
+
+  @UI.hidden: true
+  EndUser;
+
+  @UI.hidden: true
+  FileId;
+
+  @UI.hidden: true
+  LineId;
+
+  @UI.hidden: true
+  LineNumber;
+
+  /* -------------------- Identification -------------------- */
+
+  @UI.identification: [{ position: 10, label: 'PO Number' }]
+  @UI.lineItem: [{ position: 10, label: 'PO Number' }]
+  PoNumber;
+
+  @UI.identification: [{ position: 20, label: 'PO Item' }]
+  @UI.lineItem: [{ position: 20, label: 'PO Item' }]
+  PoItem;
+
+  @UI.identification: [{ position: 30, label: 'GR Quantity' }]
+  @UI.lineItem: [{ position: 30, label: 'GR Quantity' }]
+  GrQuantity;
+
+  @UI.identification: [{ position: 40, label: 'Unit of Measure' }]
+  @UI.lineItem: [{ position: 40, label: 'UoM' }]
+  UnitOfMeasure;
+
+  @UI.identification: [{ position: 50, label: 'Site' }]
+  @UI.lineItem: [{ position: 50, label: 'Site' }]
+  SiteId;
+
+  @UI.identification: [{ position: 60, label: 'Header Text' }]
+  @UI.lineItem: [{ position: 60, label: 'Header Text' }]
+  HeaderText;
+
+  @UI.hidden: true
+  _XLUser;
+
+}

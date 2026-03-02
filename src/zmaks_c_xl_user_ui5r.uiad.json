@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Upload data for AP invoice"
+  },
+  "ui5AppDetails": {
+    "appId": "zpotoinvapp"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_13AE94B33899C41BCE3FE2B70A6116C968017588_TM",
+    "semanticObject": "ZMAKS_C_XL_USER",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_13AE94B33899C41BCE3FE2B70A6116C968017588_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Upload data for AP invoice",
+        "icon": "sap-icon://add-activity"
+      }
+    }
+  ]
+}
